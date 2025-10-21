@@ -14,33 +14,56 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
-  id    Int     @id @default(autoincrement())
-  email String  @unique
-  name  String?
-  posts Post[]
-}
-
-model Post {
-  id        Int     @id @default(autoincrement())
-  title     String
-  content   String?
-  published Boolean @default(false)
-  authorId  Int
-  author    User    @relation(fields: [authorId], references: [id])
+model UserP {
+  id        String     @id @default(uuid())
+  email     String     @unique
+  password  String
+  name      String?
+  cartItems CartItem[]
+  orders    Order[]
 }
 
 model Product {
-  id          String  @id @default(uuid())
+  id          String      @id @default(uuid())
   name        String
   description String
   price       Float
   imageUrl    String?
+  cartItems   CartItem[]
+  orderItems  OrderItem[]
 }
 
-model UserP {
-  id       String  @id @default(uuid())
-  email    String  @unique
-  password String
-  name     String?
+model CartItem {
+  id        String   @id @default(uuid())
+  userId    String
+  productId String
+  quantity  Int      @default(1)
+  addedAt   DateTime @default(now())
+
+  user    UserP   @relation(fields: [userId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+
+  @@unique([userId, productId])
+}
+
+model Order {
+  id          String   @id @default(uuid())
+  userId      String
+  totalAmount Float
+  status      String   @default("unpaid")
+  createdAt   DateTime @default(now())
+
+  user  UserP       @relation(fields: [userId], references: [id])
+  items OrderItem[]
+}
+
+model OrderItem {
+  id        String @id @default(uuid())
+  orderId   String
+  productId String
+  quantity  Int
+  price     Float
+
+  order   Order   @relation(fields: [orderId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
 }

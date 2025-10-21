@@ -27,11 +27,25 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en">
       <body className="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+        {/* Header */}
         <nav className="flex justify-between items-center px-8 py-4 bg-white shadow-md">
-          <Link href="/" className="text-2xl font-semibold text-blue-700 hover:opacity-80">
-            🛍️ Clothing Store
-          </Link>
+          {/* Logo */}
+          <div className="flex items-center gap-8">
+            <Link href="/" className="text-2xl font-semibold text-blue-700 hover:opacity-80">
+              🛍️ Clothing Store
+            </Link>
 
+            {/* Menu chỉ hiện khi đăng nhập */}
+            {user && (
+              <div className="flex items-center gap-6 text-sm">
+                <Link href="/p-item" className="hover:text-blue-600">Item</Link>
+                <Link href="/cart" className="hover:text-blue-600">Cart</Link>
+                <Link href="/orders" className="hover:text-blue-600">Orders</Link>
+              </div>
+            )}
+          </div>
+
+          {/* Phần bên phải */}
           <div className="flex items-center gap-4">
             {user ? (
               <>
@@ -75,8 +89,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
         </nav>
 
+        {/* Main content */}
         <main className="flex-1 max-w-6xl mx-auto p-8 w-full">{children}</main>
 
+        {/* Footer */}
         <footer className="bg-white border-t mt-auto py-4 text-center text-sm text-gray-500">
           © {new Date().getFullYear()} Clothing Store
         </footer>

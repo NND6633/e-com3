@@ -120,18 +120,11 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
-exports.Prisma.UserScalarFieldEnum = {
+exports.Prisma.UserPScalarFieldEnum = {
   id: 'id',
   email: 'email',
+  password: 'password',
   name: 'name'
-};
-
-exports.Prisma.PostScalarFieldEnum = {
-  id: 'id',
-  title: 'title',
-  content: 'content',
-  published: 'published',
-  authorId: 'authorId'
 };
 
 exports.Prisma.ProductScalarFieldEnum = {
@@ -142,11 +135,28 @@ exports.Prisma.ProductScalarFieldEnum = {
   imageUrl: 'imageUrl'
 };
 
-exports.Prisma.UserPScalarFieldEnum = {
+exports.Prisma.CartItemScalarFieldEnum = {
   id: 'id',
-  email: 'email',
-  password: 'password',
-  name: 'name'
+  userId: 'userId',
+  productId: 'productId',
+  quantity: 'quantity',
+  addedAt: 'addedAt'
+};
+
+exports.Prisma.OrderScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  totalAmount: 'totalAmount',
+  status: 'status',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.OrderItemScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  productId: 'productId',
+  quantity: 'quantity',
+  price: 'price'
 };
 
 exports.Prisma.SortOrder = {
@@ -166,10 +176,11 @@ exports.Prisma.NullsOrder = {
 
 
 exports.Prisma.ModelName = {
-  User: 'User',
-  Post: 'Post',
+  UserP: 'UserP',
   Product: 'Product',
-  UserP: 'UserP'
+  CartItem: 'CartItem',
+  Order: 'Order',
+  OrderItem: 'OrderItem'
 };
 
 /**

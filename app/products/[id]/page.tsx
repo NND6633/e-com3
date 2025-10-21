@@ -1,6 +1,6 @@
 import prisma from "@/lib/prisma";
 import Link from "next/link";
-import ProductActions from "../../components/ProductActions";
+import ProductActionsClient from "../../components/ProductActionsClient";
 
 export default async function ProductPage({
   params,
@@ -19,19 +19,12 @@ export default async function ProductPage({
 
   return (
     <main className="p-6 max-w-3xl mx-auto">
-      {/* Header với tên cửa hàng + Back */}
       <header className="mb-4">
-        <Link
-          href="/"
-          className="text-2xl font-bold text-blue-600 hover:underline"
-        >
+        <Link href="/" className="text-2xl font-bold text-blue-600 hover:underline">
           Clothing Store
         </Link>
         <div className="mt-2">
-          <Link
-            href="/"
-            className="text-blue-600 hover:underline flex items-center gap-1"
-          >
+          <Link href="/" className="text-blue-600 hover:underline flex items-center gap-1">
             ← Back
           </Link>
         </div>
@@ -50,8 +43,8 @@ export default async function ProductPage({
       <p>{product.description}</p>
       <p className="font-bold mt-2">{product.price.toLocaleString()}₫</p>
 
-      {/* Client Component */}
-      <ProductActions id={product.id} />
+      {/* Client Buttons */}
+      <ProductActionsClient productId={product.id} />
     </main>
   );
 }
