@@ -38,9 +38,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             {/* Menu chỉ hiện khi đăng nhập */}
             {user && (
               <div className="flex items-center gap-6 text-sm">
-                <Link href="/p-item" className="hover:text-blue-600">Item</Link>
-                <Link href="/cart" className="hover:text-blue-600">Cart</Link>
-                <Link href="/orders" className="hover:text-blue-600">Orders</Link>
+                <Link href="/p-item" className="text-blue-600 hover:text-blue-800">Edit</Link>
+                <Link href="/cart" className="text-blue-600 hover:text-blue-800">Cart</Link>
+                <Link href="/orders" className="text-blue-600 hover:text-blue-800">Orders</Link>
               </div>
             )}
           </div>
